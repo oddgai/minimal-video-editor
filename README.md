@@ -6,7 +6,7 @@ Built with Tauri 2, Rust, and TypeScript. The app uses the operating system's We
 
 ## Download
 
-Download macOS (Apple Silicon or Intel) and Windows x64 installers from [GitHub Releases](https://github.com/oddgai/minimal-video-editor/releases). If no release is available yet, builds are not published.
+Download the macOS installer (Apple Silicon or Intel) from [GitHub Releases](https://github.com/oddgai/minimal-video-editor/releases). Windows installers are not provided. If no release is available yet, builds are not published.
 
 Install FFmpeg and ffprobe separately before opening videos. They are not included in the installers; see the [requirements and installation notes](#build-the-app).
 
