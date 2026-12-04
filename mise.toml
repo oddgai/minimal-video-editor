@@ -1,14 +1,37 @@
+# Homebrew版の2026.12.2より前は、配布物の出所検証に失敗する（jdx/mise#16409）
+min_version = { soft = "2026.12.2" }
+
 [tools]
 node = "26.13.0"
 pnpm = "12.16.1"
 rust = { version = "1.99.1", components = "rustfmt,clippy" }
+# 以下は.pre-commit-config.yamlから呼び出す
+pre-commit = "4.7.0"
 actionlint = "1.7.12"
+ghalint = "1.6.0"
+gitleaks = "8.30.1"
+pinact = "5.0.2"
 shellcheck = "0.11.0"
+zizmor = "1.33.1"
 
-[tasks.ci]
-description = "CIと同じ全検証を順番に実行する"
+[tasks.setup]
+description = "依存関係、Playwrightのブラウザー、Gitフックを導入する"
 run = [
-  "actionlint .github/workflows/ci.yml",
+  "pnpm install --frozen-lockfile",
+  "pnpm exec playwright install chromium",
+  "pre-commit install --allow-missing-config",
+]
+
+[tasks.lint]
+description = "ワークフローと、Git履歴を含む秘密情報の混入を検査する"
+run = [
+  "pre-commit run --all-files",
+  "gitleaks git --redact --no-banner",
+]
+
+[tasks.test]
+description = "型検査、ビルド、単体・統合・E2Eテストを実行する"
+run = [
   "pnpm check",
   "pnpm test",
   "pnpm build",
@@ -17,3 +40,7 @@ run = [
   "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
   "pnpm test:ui",
 ]
+
+[tasks.ci]
+description = "CIと同じ全検証を順番に実行する"
+run = [{ task = "lint" }, { task = "test" }]
