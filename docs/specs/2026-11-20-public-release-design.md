@@ -21,7 +21,7 @@ macOSの利用者がGitHub Releasesからインストーラーを取得できる
 
 - `macos-15` で `aarch64-apple-darwin`、`macos-15-intel` で `x86_64-apple-darwin` のDMGを作成する。
 - リリースタグは `package.json`、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json` のバージョンと一致させる。
-- macOS公開ビルドはDeveloper ID署名とApple notarizationを必須にし、必要なSecretsが欠けていたら失敗させる。手動ビルドは署名なしでよい。
+- macOS公開ビルドはDeveloper ID署名とApple notarizationを必須にし、必要なSecretsが欠けていたら失敗させる。手動ビルドはアドホック署名のみとし、notarizationは行わない。
 - タグからドラフトReleaseを作り、チェックサムを添付する。公開前に人が説明とファイルを確認する。
 - アプリのライセンスは選定が必要。承認済みの `LICENSE` がない場合、リリースを止める。依存ライセンス一覧の生成も別途必要。
 
