@@ -43,7 +43,9 @@ GitHubリポジトリの **Settings → Secrets and variables → Actions** に�
 
 ## 手動ビルド
 
-Actionsの **Release builds → Run workflow** は2種類のDMGを検証用artifactとして7日間保存します。手動ビルドは署名認証情報を受け取らず、Releaseを作成せず、macOSパッケージにも署名/notarizationを行いません。これらのartifactを一般利用者向けに公開しないでください。
+Actionsの **Release builds → Run workflow** は2種類のDMGを検証用artifactとして7日間保存します。手動ビルドは署名認証情報を受け取らず、Releaseを作成しません。アプリにはアドホック署名だけを付け、Developer ID署名とnotarizationは行いません。これらのartifactを一般利用者向けに公開しないでください。
+
+ブラウザからダウンロードした検証用アプリは、初回起動時にmacOSの警告が表示されます。アプリをApplicationsへ移動して一度開いたあと、**システム設定 → プライバシーとセキュリティ → このまま開く** で許可してください。
 
 ## 利用者への案内
 

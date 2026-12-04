@@ -117,11 +117,18 @@ jobs:
             exit 1
           fi
           echo "APPLE_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"
-      - name: Build application bundle
+      - name: Build signed and notarized bundle
+        if: github.event_name == 'push'
         env:
-          APPLE_ID: ${{ github.event_name == 'push' && secrets.APPLE_ID || '' }}
-          APPLE_PASSWORD: ${{ github.event_name == 'push' && secrets.APPLE_PASSWORD || '' }}
-          APPLE_TEAM_ID: ${{ github.event_name == 'push' && secrets.APPLE_TEAM_ID || '' }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: pnpm tauri build --target ${{ matrix.target }} --bundles dmg
+      # Tauri attempts notarization when the APPLE_ID variables exist, even if empty.
+      - name: Build ad-hoc signed test bundle
+        if: github.event_name != 'push'
+        env:
+          APPLE_SIGNING_IDENTITY: "-"
         run: pnpm tauri build --target ${{ matrix.target }} --bundles dmg
       - name: Stage installer
         run: |
