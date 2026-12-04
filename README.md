@@ -4,6 +4,12 @@ A lightweight, keyboard-first desktop video editor focused on macOS, with a Wind
 
 Built with Tauri 2, Rust, and TypeScript. The app uses the operating system's WebView instead of bundling Chromium or Node.js. It does not load whole videos into JavaScript memory or continuously generate waveforms, thumbnails, or proxies. Editing and export run locally.
 
+## Download
+
+Download macOS (Apple Silicon or Intel) and Windows x64 installers from [GitHub Releases](https://github.com/oddgai/minimal-video-editor/releases). If no release is available yet, builds are not published.
+
+Install FFmpeg and ffprobe separately before opening videos. They are not included in the installers; see the [requirements and installation notes](#build-the-app).
+
 ## Features
 
 - Open local videos using the file picker or drag and drop.
