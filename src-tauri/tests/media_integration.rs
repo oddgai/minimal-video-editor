@@ -248,7 +248,10 @@ fn audio_packets(path: &Path) -> Vec<(f64, f64, String)> {
         .map(|p| {
             (
                 p["pts_time"].as_str().unwrap().parse().unwrap(),
-                p["duration_time"].as_str().unwrap().parse().unwrap(),
+                // FFmpeg 6 omits the duration of some Matroska packets.
+                p["duration_time"]
+                    .as_str()
+                    .map_or(0.0, |duration| duration.parse().unwrap()),
                 p["data_hash"].as_str().unwrap().to_owned(),
             )
         })

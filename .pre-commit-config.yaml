@@ -1,0 +1,31 @@
+# ツールのバージョンはmise.tomlで固定する。CIはmise run lintから同じフックを実行する。
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks（ステージした変更）
+        language: system
+        entry: gitleaks git --pre-commit --staged --redact --no-banner --verbose
+        pass_filenames: false
+        always_run: true
+      - id: actionlint
+        name: actionlint
+        language: system
+        entry: actionlint
+        files: ^\.github/workflows/.*\.ya?ml$
+      - id: ghalint
+        name: ghalint
+        language: system
+        entry: ghalint run
+        pass_filenames: false
+        files: ^\.github/workflows/.*\.ya?ml$
+      - id: pinact
+        name: pinact
+        language: system
+        entry: pinact run --fix=false --no-api
+        files: ^\.github/workflows/.*\.ya?ml$
+      - id: zizmor
+        name: zizmor
+        language: system
+        entry: zizmor --no-progress
+        files: ^\.github/workflows/.*\.ya?ml$
